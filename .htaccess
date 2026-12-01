@@ -1,0 +1,17 @@
+RewriteEngine On
+
+# Protect sensitive data and config files
+RewriteRule ^data/ - [F,L]
+RewriteRule ^config\.json$ - [F,L]
+
+# API routes -> api.php
+RewriteRule ^api/(.*)$ api.php [QSA,L]
+
+# Legal pages -> render.php
+RewriteRule ^legal/([a-zA-Z0-9_-]+)(\.html)?$ render.php?type=legal&key=$1 [QSA,L]
+
+# Cloned landing pages -> render.php
+RewriteRule ^p/([a-zA-Z0-9_-]+)/?$ render.php?type=landing&slug=$1 [QSA,L]
+
+# Built-in landing pages -> render.php (for dynamic pricing & pixels injection)
+RewriteRule ^(lp-pain|lp-sleep|lp-gift)\.html$ render.php?type=landing&slug=$1 [QSA,L]
