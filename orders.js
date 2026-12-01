@@ -227,7 +227,10 @@ function renderTable() {
         <td><span class="caption-3" style="background: var(--surface-muted); padding: 4px 10px; border-radius: var(--radius-full); color: var(--brand-primary);">${escapeHtml(landingText)}</span></td>
         <td>${badge}</td>
         <td class="body-4">${escapeHtml(o.name || 'بدون اسم')}</td>
-        <td class="num-tabular" dir="ltr">${escapeHtml(o.phone || 'بدون هاتف')}</td>
+        <td class="num-tabular" dir="ltr">
+          ${escapeHtml(o.phone || 'بدون هاتف')}
+          ${o.altPhone && o.altPhone !== o.phone ? `<div class="caption-4" style="color:var(--ink-muted);">بديل: ${escapeHtml(o.altPhone)}</div>` : ''}
+        </td>
         <td>${escapeHtml([o.governorate, o.address].filter(Boolean).join('، ') || 'لم يُدخل بعد')}</td>
         <td class="num-tabular">${escapeHtml(o.qty)} وسادة • <strong>${escapeHtml(o.total)} د.ك</strong></td>
         <td>${fulfillmentSelect}</td>

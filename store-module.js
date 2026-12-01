@@ -289,6 +289,7 @@
       utmSource,
       name: nameIn ? nameIn.value.trim() : '',
       phone: phoneIn ? phoneIn.value.trim() : '',
+      altPhone: phoneConfirmIn ? phoneConfirmIn.value.trim() : '',
       governorate: govIn ? govIn.value.trim() : '',
       address: addrIn ? addrIn.value.trim() : '',
       qty: selected.qty,
@@ -367,11 +368,7 @@
       {
         el: phoneConfirmIn,
         err: document.getElementById('err-phone-confirm'),
-        ok: (v) => {
-          const c1 = (phoneIn?.value || '').replace(/\s+/g, '');
-          const c2 = v.replace(/\s+/g, '');
-          return /^[4569]\d{7}$/.test(c2) && c1 === c2;
-        },
+        ok: (v) => /^[4569]\d{7}$/.test(v.replace(/\s+/g, '')),
       },
       { el: addrIn, err: document.getElementById('err-address'), ok: (v) => v.trim().length >= 5 },
     ];
@@ -404,7 +401,7 @@
         saveDraft();
         if (statusEl) {
           statusEl.className = 'form-msg is-error';
-          statusEl.innerHTML = '<i class="ph ph-warning-circle"></i><span>يرجى مراجعة الحقول المطلوبة وتطابق رقم الهاتف.</span>';
+          statusEl.innerHTML = '<i class="ph ph-warning-circle"></i><span>يرجى مراجعة الحقول المطلوبة وإدخال أرقام هاتف صحيحة.</span>';
         }
         return;
       }

@@ -39,11 +39,15 @@ async function sendTelegramNotification(order) {
     ? `\n💬 واتساب مباشر: https://wa.me/965${cleanPhone}`
     : '';
 
+  const altPhoneLine = order.altPhone && order.altPhone !== order.phone
+    ? `\n📞 رقم بديل: ${order.altPhone}`
+    : '';
+
   const text = isCompleted
     ? `✅ طلب جديد مكتمل (${order.orderNumber})\n` +
       `🏷️ اللاندنج: ${order.landing || 'default'}${order.utmSource ? ` (${order.utmSource})` : ''}\n` +
       `👤 الاسم: ${order.name || '-'}\n` +
-      `📱 الهاتف: ${order.phone || '-'}\n` +
+      `📱 الهاتف: ${order.phone || '-'}${altPhoneLine}\n` +
       `📍 العنوان: ${[order.governorate, order.address].filter(Boolean).join('، ') || '-'}\n` +
       `🛏️ الكمية: ${order.qty} وسادة\n` +
       `💰 الإجمالي: ${order.total} د.ك (الدفع عند الاستلام)${waLine}`
@@ -220,6 +224,7 @@ async function handleApi(req, res, urlObj) {
         existing.utmSource = data.utmSource ?? existing.utmSource;
         existing.name = data.name ?? existing.name;
         existing.phone = data.phone ?? existing.phone;
+        existing.altPhone = data.altPhone ?? existing.altPhone;
         existing.governorate = data.governorate ?? existing.governorate;
         existing.address = data.address ?? existing.address;
         existing.qty = data.qty ?? existing.qty;
@@ -259,6 +264,7 @@ async function handleApi(req, res, urlObj) {
             : `LEAD-${String(orders.length + 1).padStart(4, '0')}`,
         name: String(data.name || '').trim(),
         phone: String(data.phone || '').trim(),
+        altPhone: String(data.altPhone || '').trim(),
         governorate: String(data.governorate || '').trim(),
         address: String(data.address || '').trim(),
         qty: String(data.qty || '1'),
