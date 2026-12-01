@@ -38,7 +38,6 @@
         <li><a href="#reviews">التجارب</a></li>
         <li><a href="#faq">الأسئلة</a></li>
       </ul>
-      <a href="#order-form" class="btn btn-accent caption">اطلب الآن</a>
     </nav>
   </header>
 
@@ -50,8 +49,11 @@
           <div class="gallery-card">
             <div class="float-badge float-badge-top caption"><i class="ph-fill ph-gift" style="color: var(--accent);"></i> عبوة فاخرة جاهزة للإهداء</div>
             <div class="gallery-stage">
+              <button type="button" class="gallery-arrow gallery-arrow-prev" aria-label="الصورة السابقة"><i class="ph ph-caret-right"></i></button>
               <img id="stage-img" src="./assets/drive/0be5678b-bda8-4803-b3af-cc992db44251.jpg" alt="عبوة Q8Dreams الفاخرة الجاهزة للإهداء" />
               <video id="stage-video" controls playsinline hidden><source src="./assets/drive/4c28f4e4-fc70-4873-ae55-2934dc8be800.mp4" type="video/mp4" /></video>
+              <button type="button" class="gallery-arrow gallery-arrow-next" aria-label="الصورة التالية"><i class="ph ph-caret-left"></i></button>
+              <span class="gallery-zoom-hint"><i class="ph ph-magnifying-glass-plus"></i> اضغط للتكبير</span>
             </div>
             <div class="float-badge float-badge-bottom caption"><i class="ph-fill ph-eye" style="color: var(--brand-main);"></i> تفحصها مع المندوب قبل الدفع</div>
           </div>
@@ -91,19 +93,11 @@
             <span class="price-badge caption">وفّر حتى <span class="num">28%</span> على باقات العائلة</span>
           </div>
 
-          <a href="#order-form" class="btn btn-accent btn-cta-xl mobile-hero-cta">
-            <i class="ph-fill ph-check-circle"></i><span>اطلب الآن وادفع عند الاستلام</span>
-          </a>
-
           <form id="order-form" class="order-card" novalidate>
             <div>
               <div class="step-title"><span class="step-num num">1</span><h2 class="h4">بيانات التوصيل في الكويت</h2></div>
               <div class="form-grid">
-                <div class="field"><label for="customer-name">الاسم الكامل</label><input id="customer-name" type="text" class="input" placeholder="مثال: فهد العتيبي" required /><span class="field-err" id="err-name">يرجى كتابة الاسم</span></div>
-                <div class="field"><label for="customer-gov">المحافظة</label>
-                  <select id="customer-gov" class="input" required><option value="">اختر المحافظة</option><option value="العاصمة">العاصمة</option><option value="حولي">حولي</option><option value="الفروانية">الفروانية</option><option value="الأحمدي">الأحمدي</option><option value="الجهراء">الجهراء</option><option value="مبارك الكبير">مبارك الكبير</option></select>
-                  <span class="field-err" id="err-gov">اختر المحافظة</span>
-                </div>
+                <div class="field field-full"><label for="customer-name">الاسم الكامل</label><input id="customer-name" type="text" class="input" placeholder="مثال: فهد العتيبي" required /><span class="field-err" id="err-name">يرجى كتابة الاسم</span></div>
                 <div class="field"><label for="customer-phone">رقم الهاتف (8 أرقام)</label><input id="customer-phone" type="tel" dir="ltr" class="input num" placeholder="5XXX XXXX" maxlength="10" required /><span class="field-err" id="err-phone">أدخل 8 أرقام صحيحة</span></div>
                 <div class="field"><label for="customer-phone-confirm">تأكيد رقم الهاتف</label><input id="customer-phone-confirm" type="tel" dir="ltr" class="input num" placeholder="أعد كتابة الرقم" maxlength="10" required /><span class="field-err" id="err-phone-confirm">الرقمان غير متطابقين</span></div>
                 <div class="field field-full"><label for="customer-address">العنوان (المنطقة، القطعة، الشارع)</label><input id="customer-address" type="text" class="input" placeholder="مثال: السالمية، قطعة 4، شارع 2" required /><span class="field-err" id="err-address">يرجى إدخال العنوان</span></div>

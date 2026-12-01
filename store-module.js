@@ -85,29 +85,121 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Gallery Switcher
+     2. Gallery Switcher + Arrows + Touch Swipe + Fullscreen Zoom Lightbox
      ------------------------------------------------------------------------ */
   function initGallery() {
-    const thumbs = document.querySelectorAll('.thumb-btn');
+    const thumbs = Array.from(document.querySelectorAll('.thumb-btn'));
     const img = document.getElementById('stage-img');
     const video = document.getElementById('stage-video');
+    const stage = document.querySelector('.gallery-stage');
+    const prevBtn = document.querySelector('.gallery-arrow-prev');
+    const nextBtn = document.querySelector('.gallery-arrow-next');
+    const zoomHint = document.querySelector('.gallery-zoom-hint');
     if (!thumbs.length || !img) return;
 
-    thumbs.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        thumbs.forEach((t) => t.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        if (btn.dataset.type === 'video' && video) {
-          img.hidden = true;
-          video.hidden = false;
-          video.play().catch(() => {});
-        } else {
-          if (video) { video.pause(); video.hidden = true; }
-          img.hidden = false;
-          img.src = btn.dataset.src;
+    let currentIdx = Math.max(0, thumbs.findIndex((t) => t.classList.contains('is-active')));
+
+    const selectSlide = (idx) => {
+      currentIdx = (idx + thumbs.length) % thumbs.length;
+      const btn = thumbs[currentIdx];
+      thumbs.forEach((t) => t.classList.remove('is-active'));
+      btn.classList.add('is-active');
+
+      if (btn.dataset.type === 'video' && video) {
+        img.hidden = true;
+        if (zoomHint) zoomHint.hidden = true;
+        video.hidden = false;
+        const srcEl = video.querySelector('source');
+        if (srcEl && srcEl.getAttribute('src') !== btn.dataset.src) {
+          srcEl.setAttribute('src', btn.dataset.src);
+          video.load();
         }
-      });
+        video.play().catch(() => {});
+      } else {
+        if (video) { video.pause(); video.hidden = true; }
+        img.hidden = false;
+        if (zoomHint) zoomHint.hidden = false;
+        img.src = btn.dataset.src;
+      }
+    };
+
+    thumbs.forEach((btn, i) => {
+      btn.addEventListener('click', () => selectSlide(i));
     });
+
+    prevBtn?.addEventListener('click', (e) => { e.stopPropagation(); selectSlide(currentIdx - 1); });
+    nextBtn?.addEventListener('click', (e) => { e.stopPropagation(); selectSlide(currentIdx + 1); });
+
+    // Horizontal swipe on mobile
+    if (stage) {
+      let startX = 0;
+      stage.addEventListener('touchstart', (e) => { startX = e.changedTouches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].clientX - startX;
+        if (Math.abs(diff) > 40) {
+          selectSlide(diff > 0 ? currentIdx - 1 : currentIdx + 1);
+        }
+      }, { passive: true });
+    }
+
+    // Fullscreen Lightbox Modal for natural-size viewing & zoom
+    const imageThumbs = thumbs.filter((t) => t.dataset.type !== 'video');
+    let lb = document.getElementById('q8-lightbox');
+    if (!lb && imageThumbs.length) {
+      lb = document.createElement('div');
+      lb.id = 'q8-lightbox';
+      lb.className = 'lightbox';
+      lb.hidden = true;
+      lb.innerHTML = `
+        <button type="button" class="lightbox-close" aria-label="إغلاق"><i class="ph ph-x"></i></button>
+        <button type="button" class="lightbox-nav lightbox-prev" aria-label="السابق"><i class="ph ph-caret-right"></i></button>
+        <img class="lightbox-img" src="" alt="معاينة الصورة بالحجم الكامل" />
+        <button type="button" class="lightbox-nav lightbox-next" aria-label="التالي"><i class="ph ph-caret-left"></i></button>
+      `;
+      document.body.appendChild(lb);
+    }
+
+    if (lb) {
+      const lbImg = lb.querySelector('.lightbox-img');
+      const lbClose = lb.querySelector('.lightbox-close');
+      const lbPrev = lb.querySelector('.lightbox-prev');
+      const lbNext = lb.querySelector('.lightbox-next');
+      let lbIdx = 0;
+
+      const openLb = (src) => {
+        lbIdx = Math.max(0, imageThumbs.findIndex((t) => t.dataset.src === src));
+        lbImg.src = imageThumbs[lbIdx].dataset.src;
+        lbImg.classList.remove('is-zoomed');
+        lb.hidden = false;
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeLb = () => {
+        lb.hidden = true;
+        lbImg.classList.remove('is-zoomed');
+        document.body.style.overflow = '';
+      };
+
+      img.addEventListener('click', () => openLb(img.getAttribute('src')));
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+      lbImg.addEventListener('click', () => lbImg.classList.toggle('is-zoomed'));
+      lbPrev.addEventListener('click', (e) => {
+        e.stopPropagation();
+        lbIdx = (lbIdx - 1 + imageThumbs.length) % imageThumbs.length;
+        lbImg.classList.remove('is-zoomed');
+        lbImg.src = imageThumbs[lbIdx].dataset.src;
+      });
+      lbNext.addEventListener('click', (e) => {
+        e.stopPropagation();
+        lbIdx = (lbIdx + 1) % imageThumbs.length;
+        lbImg.classList.remove('is-zoomed');
+        lbImg.src = imageThumbs[lbIdx].dataset.src;
+      });
+      document.addEventListener('keydown', (e) => {
+        if (!lb.hidden && e.key === 'Escape') closeLb();
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -249,7 +341,6 @@
           return /^[4569]\d{7}$/.test(c2) && c1 === c2;
         },
       },
-      { el: govIn, err: document.getElementById('err-gov'), ok: (v) => v.trim().length > 0 },
       { el: addrIn, err: document.getElementById('err-address'), ok: (v) => v.trim().length >= 5 },
     ];
 
