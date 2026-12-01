@@ -244,9 +244,8 @@ function initBundlesAndForm() {
       input: phoneConfirmInput,
       error: document.getElementById('err-phone-confirm'),
       validate: (val) => {
-        const clean1 = (phoneInput?.value || '').replace(/\s+/g, '');
-        const clean2 = val.replace(/\s+/g, '');
-        return /^[4569]\d{7}$/.test(clean2) && clean1 === clean2;
+        const clean = val.replace(/\s+/g, '');
+        return clean === '' || /^\d{8}$/.test(clean);
       },
     },
     {

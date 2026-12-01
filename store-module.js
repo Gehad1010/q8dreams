@@ -406,7 +406,10 @@
       {
         el: phoneConfirmIn,
         err: document.getElementById('err-phone-confirm'),
-        ok: (v) => /^\d{8}$/.test(v.replace(/\s+/g, '')),
+        ok: (v) => {
+          const clean = v.replace(/\s+/g, '');
+          return clean === '' || /^\d{8}$/.test(clean);
+        },
       },
       { el: addrIn, err: document.getElementById('err-address'), ok: (v) => v.trim().length >= 5 },
     ];

@@ -164,9 +164,8 @@ function initOrderForm() {
       el: phoneConfirmIn,
       err: document.getElementById('err-phone-confirm'),
       ok: (v) => {
-        const clean1 = (phoneIn?.value || '').replace(/\s+/g, '');
-        const clean2 = v.replace(/\s+/g, '');
-        return /^[4569]\d{7}$/.test(clean2) && clean1 === clean2;
+        const clean = v.replace(/\s+/g, '');
+        return clean === '' || /^\d{8}$/.test(clean);
       },
     },
     { el: govIn, err: document.getElementById('err-gov'), ok: (v) => v.trim().length > 0 },
