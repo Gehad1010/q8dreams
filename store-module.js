@@ -11,11 +11,43 @@
   document.addEventListener('DOMContentLoaded', () => {
     initTrackingPixels();
     initGallery();
+    initOrderScrollAndSticky();
     initOrderForm();
     initFaq();
     initReveals();
     initTaglineReveal();
   });
+
+  function initOrderScrollAndSticky() {
+    const priceBar = document.querySelector('.price-bar');
+    const orderForm = document.getElementById('order-form');
+    const target = priceBar || orderForm;
+    const navWrap = document.querySelector('.nav-wrap');
+    const stickyBar = document.querySelector('.sticky-mobile-cta');
+
+    if (target) {
+      document.querySelectorAll('a[href="#order-form"]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const navOffset = navWrap ? navWrap.getBoundingClientRect().height + 14 : 68;
+          const top = target.getBoundingClientRect().top + window.scrollY - navOffset;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        });
+      });
+    }
+
+    if (stickyBar && orderForm && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            stickyBar.classList.toggle('is-hidden', entry.isIntersecting);
+          });
+        },
+        { threshold: 0.2 }
+      );
+      obs.observe(orderForm);
+    }
+  }
 
   /* ------------------------------------------------------------------------
      1. Pixels Loader & Event Dispatcher (TikTok + Clarity + GA4)
