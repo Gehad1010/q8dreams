@@ -43,6 +43,13 @@ function showDashboard() {
   document.getElementById('login-view').hidden = true;
   document.getElementById('dashboard-view').hidden = false;
   document.getElementById('logout-btn').hidden = false;
+  if (window.location.protocol === 'file:') {
+    const toast = document.getElementById('admin-toast');
+    if (toast) {
+      toast.innerHTML = 'أنت تفتح الصفحة عبر <code>file://</code> بدون سيرفر. لعمل جميع المزايا والطلبات افتح: <a href="http://localhost:3000/orders.html" style="text-decoration:underline; font-weight:700;">http://localhost:3000/orders.html</a>';
+      toast.className = 'toast-msg body-5 is-err';
+    }
+  }
   loadAllData();
 }
 
