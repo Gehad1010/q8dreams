@@ -402,11 +402,11 @@
 
     const rules = [
       { el: nameIn, err: document.getElementById('err-name'), ok: (v) => v.trim().length >= 3 },
-      { el: phoneIn, err: document.getElementById('err-phone'), ok: (v) => /^[4569]\d{7}$/.test(v.replace(/\s+/g, '')) },
+      { el: phoneIn, err: document.getElementById('err-phone'), ok: (v) => /^\d{8}$/.test(v.replace(/\s+/g, '')) },
       {
         el: phoneConfirmIn,
         err: document.getElementById('err-phone-confirm'),
-        ok: (v) => /^[4569]\d{7}$/.test(v.replace(/\s+/g, '')),
+        ok: (v) => /^\d{8}$/.test(v.replace(/\s+/g, '')),
       },
       { el: addrIn, err: document.getElementById('err-address'), ok: (v) => v.trim().length >= 5 },
     ];
