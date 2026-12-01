@@ -12,16 +12,17 @@
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
   <link rel="stylesheet" href="./lp-base.css" />
   <style>
-    /* 60% Obsidian Dark | 30% Midnight Indigo | 10% Moonlight Gold */
+    /* 60% Deep Midnight Navy (#0B1120/#111827) | 30% Q8Dreams Royal Blue (#172554/#1E3A8A) | 10% Moonlight Gold (#F59E0B) */
     :root {
-      --bg-page: #121212; --bg-soft: #181818; --bg-card: #1F1F1F;
-      --brand-dark: #000000; --brand-main: #1E1B4B; --brand-mid: #4338CA; --brand-soft: #1E1B4B;
-      --accent: #F59E0B; --accent-hover: #D97706; --accent-soft: #292012; --accent-border: #78350F; --accent-ink: #111827;
-      --ink-main: #F8FAFC; --ink-muted: #94A3B8; --border-color: #2E2E36; --input-bg: #18181B;
+      --bg-page: #0B1120; --bg-soft: #111827; --bg-card: #162033;
+      --brand-dark: #060A14; --brand-main: #172554; --brand-mid: #2563EB; --brand-soft: #1E293B;
+      --accent: #F59E0B; --accent-hover: #D97706; --accent-soft: #261E10; --accent-border: #78350F; --accent-ink: #0F172A;
+      --ink-main: #F8FAFC; --ink-muted: #94A3B8; --border-color: #24324D; --input-bg: #0F172A;
       --error: #FCA5A5; --error-bg: #450A0A; --success: #4ADE80;
     }
     .price-now { color: var(--accent); }
-    .eyebrow-pill { color: var(--accent); border-color: #312E81; }
+    .eyebrow-pill { color: var(--accent); border-color: #24324D; }
+    .nav-brand img { filter: brightness(0) invert(1); }
   </style>
 </head>
 <body data-landing="lp-sleep" data-product="وسادة الفراشة الطبية">
@@ -34,7 +35,7 @@
 
   <header class="nav-wrap">
     <nav class="navbar" aria-label="التنقل الرئيسي">
-      <a href="#top" class="nav-brand"><strong style="font-size:1.25rem; color:var(--accent);">Q8Dreams</strong></a>
+      <a href="#top" class="nav-brand"><img src="./assets/drive/RES.pdf (450 x 100 px) (4).png" alt="Q8Dreams" width="144" height="32" /></a>
       <ul class="nav-links body-md">
         <li><a href="#compare">الفرق</a></li>
         <li><a href="#benefits">المميزات</a></li>
@@ -67,6 +68,13 @@
             <button type="button" class="thumb-btn" data-type="image" data-src="./assets/drive/0be5678b-bda8-4803-b3af-cc992db44251.jpg"><img src="./assets/drive/0be5678b-bda8-4803-b3af-cc992db44251.jpg" alt="العبوة الأصلية" /></button>
             <button type="button" class="thumb-btn" data-type="video" data-src="./assets/drive/48d883d6-5ff6-4ff4-a0d3-bb78f1796df8.mp4"><img src="./assets/drive/660b3ff9-a0a6-41a5-93df-a8d1bd1cb817.jpg" alt="فيديو" /><span class="thumb-play"><i class="ph-fill ph-play"></i></span></button>
           </div>
+
+          <div class="gallery-highlights caption">
+            <div class="mini-hl"><i class="ph-fill ph-moon-stars"></i><span>نوم عميق متواصل</span></div>
+            <div class="mini-hl"><i class="ph-fill ph-truck"></i><span>توصيل مجاني 24 ساعة</span></div>
+            <div class="mini-hl"><i class="ph-fill ph-eye"></i><span>افحص قبل الدفع</span></div>
+            <div class="mini-hl"><i class="ph-fill ph-ruler"></i><span class="num">64.3 × 36.7 × 13 سم</span></div>
+          </div>
         </div>
 
         <div class="hero-copy">
@@ -86,45 +94,53 @@
             <span class="price-badge caption">وفّر <span class="num">25%</span> اليوم</span>
           </div>
 
+          <a href="#order-form" class="btn btn-accent btn-cta-xl mobile-hero-cta">
+            <i class="ph-fill ph-check-circle"></i><span>اطلب الآن وادفع عند الاستلام</span>
+          </a>
+
           <form id="order-form" class="order-card" novalidate>
             <div>
-              <div class="step-title"><span class="step-num caption num">1</span><h2 class="h4">أدخل بيانات التوصيل في الكويت</h2></div>
+              <div class="step-title"><span class="step-num num">1</span><h2 class="h4">بيانات التوصيل في الكويت</h2></div>
               <div class="form-grid">
-                <div class="field"><label for="customer-name">الاسم الكامل</label><input id="customer-name" type="text" class="input" placeholder="مثال: فهد العتيبي" required /><span class="field-err" id="err-name">يرجى كتابة الاسم الكامل</span></div>
-                <div class="field"><label for="customer-phone">رقم الهاتف الكويتي</label><input id="customer-phone" type="tel" dir="ltr" class="input num" placeholder="5XXX XXXX" maxlength="10" required /><span class="field-err" id="err-phone">أدخل رقم هاتف كويتي من 8 أرقام</span></div>
-                <div class="field"><label for="customer-phone-confirm">تأكيد رقم الهاتف (اكتبه مرة ثانية)</label><input id="customer-phone-confirm" type="tel" dir="ltr" class="input num" placeholder="أعد كتابة الرقم للتأكيد" maxlength="10" required /><span class="field-err" id="err-phone-confirm">الرقمان غير متطابقين</span></div>
+                <div class="field"><label for="customer-name">الاسم الكامل</label><input id="customer-name" type="text" class="input" placeholder="مثال: فهد العتيبي" required /><span class="field-err" id="err-name">يرجى كتابة الاسم</span></div>
                 <div class="field"><label for="customer-gov">المحافظة</label>
                   <select id="customer-gov" class="input" required><option value="">اختر المحافظة</option><option value="العاصمة">العاصمة</option><option value="حولي">حولي</option><option value="الفروانية">الفروانية</option><option value="الأحمدي">الأحمدي</option><option value="الجهراء">الجهراء</option><option value="مبارك الكبير">مبارك الكبير</option></select>
-                  <span class="field-err" id="err-gov">يرجى اختيار المحافظة</span>
+                  <span class="field-err" id="err-gov">اختر المحافظة</span>
                 </div>
-                <div class="field field-full"><label for="customer-address">المنطقة والقطعة والشارع</label><input id="customer-address" type="text" class="input" placeholder="مثال: السالمية، قطعة 4، شارع 2" required /><span class="field-err" id="err-address">يرجى إدخال العنوان</span></div>
+                <div class="field"><label for="customer-phone">رقم الهاتف (8 أرقام)</label><input id="customer-phone" type="tel" dir="ltr" class="input num" placeholder="5XXX XXXX" maxlength="10" required /><span class="field-err" id="err-phone">أدخل 8 أرقام صحيحة</span></div>
+                <div class="field"><label for="customer-phone-confirm">تأكيد رقم الهاتف</label><input id="customer-phone-confirm" type="tel" dir="ltr" class="input num" placeholder="أعد كتابة الرقم" maxlength="10" required /><span class="field-err" id="err-phone-confirm">الرقمان غير متطابقين</span></div>
+                <div class="field field-full"><label for="customer-address">العنوان (المنطقة، القطعة، الشارع)</label><input id="customer-address" type="text" class="input" placeholder="مثال: السالمية، قطعة 4، شارع 2" required /><span class="field-err" id="err-address">يرجى إدخال العنوان</span></div>
               </div>
             </div>
 
             <div>
-              <div class="step-title"><span class="step-num caption num">2</span><h2 class="h4">اختر باقة التوفير</h2></div>
+              <div class="step-title"><span class="step-num num">2</span><h2 class="h4">اختر العدد</h2></div>
               <div class="bundle-grid" role="radiogroup">
                 <button type="button" class="bundle-opt is-selected" data-qty="1" data-price="18.00" data-old="24.00" aria-checked="true">
-                  <strong class="body-md">وسادة واحدة</strong><span class="h4 num" style="color:var(--accent);">18.00 د.ك</span><span class="caption bundle-old num">بدلاً من 24.00 د.ك</span>
+                  <div class="bundle-top-row"><strong>وسادة واحدة</strong></div>
+                  <div class="bundle-price-row"><span class="h4 num" style="color:var(--accent);">18.00 د.ك</span><span class="bundle-old num">24.00</span></div>
                 </button>
                 <button type="button" class="bundle-opt" data-qty="2" data-price="32.40" data-old="36.00" aria-checked="false">
-                  <span class="bundle-tag bundle-tag-hot caption">الأكثر طلباً</span><strong class="body-md">وسادتان (خصم <span class="num">10%</span>)</strong><span class="h4 num" style="color:var(--accent);">32.40 د.ك</span><span class="caption bundle-old num">بدلاً من 36.00 د.ك</span>
+                  <div class="bundle-top-row"><strong>وسادتان</strong><span class="bundle-tag bundle-tag-hot">الأكثر طلباً</span></div>
+                  <div class="bundle-price-row"><span class="h4 num" style="color:var(--accent);">32.40 د.ك</span><span class="bundle-old num">36.00</span></div>
                 </button>
                 <button type="button" class="bundle-opt" data-qty="3" data-price="45.90" data-old="54.00" aria-checked="false">
-                  <strong class="body-md">3 وسادات (خصم <span class="num">15%</span>)</strong><span class="h4 num" style="color:var(--accent);">45.90 د.ك</span><span class="caption bundle-old num">بدلاً من 54.00 د.ك</span>
+                  <div class="bundle-top-row"><strong>3 وسادات</strong><span class="bundle-tag">خصم 15%</span></div>
+                  <div class="bundle-price-row"><span class="h4 num" style="color:var(--accent);">45.90 د.ك</span><span class="bundle-old num">54.00</span></div>
                 </button>
                 <button type="button" class="bundle-opt" data-qty="4" data-price="52.00" data-old="72.00" aria-checked="false">
-                  <span class="bundle-tag caption">وفّر 20 د.ك</span><strong class="body-md">4 وسادات (خصم <span class="num">28%</span>)</strong><span class="h4 num" style="color:var(--accent);">52.00 د.ك</span><span class="caption bundle-old num">بدلاً من 72.00 د.ك</span>
+                  <div class="bundle-top-row"><strong>4 وسادات</strong><span class="bundle-tag">وفّر 20 د.ك</span></div>
+                  <div class="bundle-price-row"><span class="h4 num" style="color:var(--accent);">52.00 د.ك</span><span class="bundle-old num">72.00</span></div>
                 </button>
               </div>
             </div>
 
-            <div class="summary-box">
-              <div class="summary-line body-md"><span>التوصيل داخل الكويت</span><strong style="color: var(--success);">مجاني (خلال 24 ساعة)</strong></div>
-              <div class="summary-line h4"><span>الإجمالي عند الاستلام</span><span id="order-total" class="num" style="color:var(--accent);">18.00 د.ك</span></div>
+            <div class="summary-box caption">
+              <span>الشحن داخل الكويت: <strong style="color: var(--success);">مجاني (24 ساعة)</strong></span>
+              <span class="h4">الإجمالي: <strong id="order-total" class="num" style="color:var(--accent);">18.00 د.ك</strong></span>
             </div>
 
-            <div id="form-status" class="form-msg body-md" role="status"></div>
+            <div id="form-status" class="form-msg" role="status"></div>
             <button type="submit" id="submit-btn" class="btn btn-accent btn-cta-xl"><i class="ph-fill ph-check-circle"></i><span>اطلب الآن وادفع عند الاستلام</span></button>
             <p class="caption" style="text-align: center; color: var(--ink-muted);"><i class="ph-fill ph-shield-check" style="color: var(--success);"></i> بدون مخاطرة: افحص الوسادة بنفسك مع المندوب قبل الدفع</p>
           </form>
