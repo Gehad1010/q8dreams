@@ -9,6 +9,7 @@
   const productName = pageConfig.product || document.body.dataset.product || 'وسادة الفراشة الطبية';
 
   document.addEventListener('DOMContentLoaded', () => {
+    applyDynamicBundles();
     initTrackingPixels();
     initGallery();
     initOrderScrollAndSticky();
@@ -17,6 +18,43 @@
     initReveals();
     initTaglineReveal();
   });
+
+  function applyDynamicBundles() {
+    const landingData = window.Q8_LANDING_DATA;
+    if (!landingData || !Array.isArray(landingData.bundles)) return;
+    const opts = document.querySelectorAll('.bundle-opt');
+    if (!opts.length) return;
+
+    landingData.bundles.forEach((b, idx) => {
+      const btn = opts[idx];
+      if (!btn) return;
+      btn.dataset.qty = b.qty;
+      btn.dataset.price = b.price;
+      btn.dataset.old = b.oldPrice;
+
+      const labelEl = btn.querySelector('.bundle-top-row strong');
+      if (labelEl && b.label) labelEl.textContent = b.label;
+      const priceEl = btn.querySelector('.bundle-price-row .h4');
+      if (priceEl) priceEl.textContent = `${b.price} د.ك`;
+      const oldEl = btn.querySelector('.bundle-old');
+      if (oldEl) oldEl.textContent = b.oldPrice;
+
+      const tagEl = btn.querySelector('.bundle-tag');
+      if (tagEl && b.badge) tagEl.textContent = b.badge;
+    });
+
+    const first = landingData.bundles[0];
+    if (first) {
+      const dp = document.getElementById('display-price');
+      const doEl = document.getElementById('display-old');
+      const ot = document.getElementById('order-total');
+      const sp = document.getElementById('sticky-price');
+      if (dp) dp.textContent = `${first.price} د.ك`;
+      if (doEl) doEl.textContent = `${first.oldPrice} د.ك`;
+      if (ot) ot.textContent = `${first.price} د.ك`;
+      if (sp) sp.textContent = `${first.price} د.ك`;
+    }
+  }
 
   function initOrderScrollAndSticky() {
     const priceBar = document.querySelector('.price-bar');
@@ -430,7 +468,7 @@
         trackEvent('purchase', selected.price, selected.qty);
         sessionStorage.setItem('q8_last_order', JSON.stringify(order));
         sessionStorage.removeItem(`q8_session_${landingName}`);
-        window.location.href = `./thank-you.html?id=${encodeURIComponent(order.id)}`;
+        window.location.href = `/thank-you.html?id=${encodeURIComponent(order.id)}`;
       } catch {
         if (submitBtn) {
           submitBtn.disabled = false;

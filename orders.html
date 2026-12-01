@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة متابعة الطلبات والبيانات غير المكتملة | Q8Dreams</title>
+  <title>لوحة إدارة المتجر والطلبات | Q8Dreams</title>
   <link rel="icon" type="image/png" href="./assets/drive/RES.pdf (1).png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,135 +12,62 @@
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
   <link rel="stylesheet" href="./styles.css" />
   <style>
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: var(--spacing-200);
-      margin-bottom: var(--spacing-400);
+    .admin-nav {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: var(--spacing-400);
+      background: var(--surface-page); padding: 8px; border-radius: var(--radius-2xl);
+      border: 1px solid var(--border-subtle);
     }
+    .admin-tab {
+      padding: 8px 16px; border: none; border-radius: var(--radius-xl);
+      background: transparent; color: var(--ink-secondary); cursor: pointer; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .admin-tab.is-active { background: var(--brand-primary); color: #FFFFFF; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--spacing-200); margin-bottom: var(--spacing-300); }
     .stat-card {
-      background: var(--surface-page);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-2xl);
-      padding: var(--spacing-300);
-      display: flex;
-      flex-direction: column;
-      gap: var(--spacing-50);
+      background: var(--surface-page); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-2xl); padding: var(--spacing-300); display: flex; flex-direction: column; gap: 4px;
     }
-    .toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: var(--spacing-200);
-      margin-bottom: var(--spacing-300);
+    .courier-bar {
+      background: var(--surface-page); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-2xl); padding: 12px 16px; margin-bottom: var(--spacing-300);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
     }
-    .filter-tabs {
-      display: inline-flex;
-      gap: var(--spacing-75);
-      background: var(--surface-muted);
-      padding: var(--spacing-50);
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--border-subtle);
-    }
-    .tab-btn {
-      padding: var(--spacing-75) var(--spacing-200);
-      border: none;
-      background: transparent;
-      border-radius: var(--radius-lg);
-      cursor: pointer;
-      color: var(--ink-secondary);
-      transition: background-color var(--duration-hover) var(--ease-out-expo),
-                  color var(--duration-hover) var(--ease-out-expo);
-    }
-    .tab-btn.is-active {
-      background: var(--surface-page);
-      color: var(--brand-primary);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
-    }
-    .toolbar-actions {
-      display: flex;
-      align-items: center;
-      gap: var(--spacing-100);
-      flex-wrap: wrap;
-    }
-    .table-wrap {
-      background: var(--surface-page);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-2xl);
-      overflow-x: auto;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 820px;
-    }
-    th, td {
-      padding: var(--spacing-200);
-      text-align: right;
-      border-bottom: 1px solid var(--border-subtle);
-      vertical-align: middle;
-    }
-    th {
-      background: var(--surface-subtle);
-      color: var(--ink-muted);
-    }
-    tr:last-child td {
-      border-bottom: none;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--spacing-50);
-      padding: var(--spacing-50) var(--spacing-100);
-      border-radius: var(--radius-full);
-    }
-    .badge-completed {
-      background: var(--status-success-bg);
-      color: var(--status-success);
-    }
-    .badge-incomplete {
-      background: var(--status-warning-bg);
-      color: var(--status-warning);
-    }
-    .empty-state {
-      padding: var(--spacing-700) var(--spacing-300);
-      text-align: center;
-      color: var(--ink-muted);
-    }
-    .action-row {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--spacing-75);
-    }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: var(--spacing-300); }
+    .filter-tabs { display: inline-flex; gap: 6px; background: var(--surface-muted); padding: 4px; border-radius: var(--radius-xl); border: 1px solid var(--border-subtle); }
+    .tab-btn { padding: 6px 14px; border: none; background: transparent; border-radius: var(--radius-lg); cursor: pointer; color: var(--ink-secondary); }
+    .tab-btn.is-active { background: var(--surface-page); color: var(--brand-primary); font-weight: 700; }
+    .toolbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .table-wrap { background: var(--surface-page); border: 1px solid var(--border-subtle); border-radius: var(--radius-2xl); overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 900px; }
+    th, td { padding: 14px 16px; text-align: right; border-bottom: 1px solid var(--border-subtle); vertical-align: middle; }
+    th { background: var(--surface-subtle); color: var(--ink-muted); }
+    tr:last-child td { border-bottom: none; }
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; }
+    .badge-completed { background: var(--status-success-bg); color: var(--status-success); }
+    .badge-incomplete { background: var(--status-warning-bg); color: var(--status-warning); }
+    .action-row { display: inline-flex; align-items: center; gap: 6px; }
     .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-subtle);
-      background: var(--surface-subtle);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      color: var(--ink-secondary);
+      height: 34px; padding: 0 10px; border-radius: var(--radius-lg); border: 1px solid var(--border-subtle);
+      background: var(--surface-subtle); display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      cursor: pointer; color: var(--ink-secondary); font-size: 0.8rem; font-weight: 600;
     }
-    .icon-btn:hover {
-      border-color: var(--brand-primary);
-      color: var(--brand-primary);
-    }
-    @media (max-width: 960px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 540px) {
-      .stats-grid { grid-template-columns: 1fr; }
-    }
+    .icon-btn:hover { border-color: var(--brand-primary); color: var(--brand-primary); }
+    .icon-btn-green { background: var(--status-success-bg); color: var(--status-success); border-color: #BBF7D0; }
+    .panel-card { background: var(--surface-page); border: 1px solid var(--border-subtle); border-radius: var(--radius-2xl); padding: 24px; margin-bottom: 20px; }
+    .editor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .bundle-edit-row { display: grid; grid-template-columns: 60px 1.2fr 1fr 1fr 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .toast-msg { padding: 10px 16px; border-radius: 12px; margin-bottom: 16px; display: none; font-weight: 600; }
+    .toast-msg.is-ok { display: block; background: var(--status-success-bg); color: var(--status-success); border: 1px solid #BBF7D0; }
+    .toast-msg.is-err { display: block; background: var(--status-error-bg); color: var(--status-error); border: 1px solid #FECACA; }
+    @media (max-width: 960px) { .stats-grid, .editor-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .stats-grid, .editor-grid, .bundle-edit-row { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body style="background-color: var(--surface-subtle);">
   <header class="nav-wrapper">
     <nav class="navbar" aria-label="التنقل الرئيسي">
-      <a href="./index.html" class="nav-brand">
+      <a href="/lp-gift.html" class="nav-brand">
         <img src="./assets/drive/RES.pdf (450 x 100 px) (4).png" alt="شعار Q8Dreams" width="144" height="32" />
       </a>
       <div class="nav-actions">
@@ -157,113 +84,167 @@
     <div class="container" style="max-width: 440px;">
       <form id="login-form" class="order-card" novalidate>
         <div style="text-align: center;">
-          <span class="trust-icon" style="margin-inline: auto; margin-bottom: var(--spacing-100);" aria-hidden="true">
-            <i class="ph ph-lock-key"></i>
-          </span>
-          <h1 class="heading-5">دخول إدارة الطلبات</h1>
-          <p class="body-5" style="color: var(--ink-muted); margin-top: var(--spacing-50);">أدخل اسم المستخدم وكلمة المرور للمتابعة</p>
+          <span class="trust-icon" style="margin-inline: auto; margin-bottom: var(--spacing-100);"><i class="ph ph-lock-key"></i></span>
+          <h1 class="heading-5">دخول لوحة الإدارة</h1>
+          <p class="body-5" style="color: var(--ink-muted); margin-top: 4px;">أدخل اسم المستخدم وكلمة المرور للمتابعة</p>
         </div>
-
-        <div class="field">
-          <label for="admin-user" class="caption-1">اسم المستخدم</label>
-          <input id="admin-user" type="text" class="input body-3" autocomplete="username" required />
-        </div>
-
-        <div class="field">
-          <label for="admin-pass" class="caption-1">كلمة المرور</label>
-          <input id="admin-pass" type="password" class="input body-3" autocomplete="current-password" required />
-        </div>
-
+        <div class="field"><label for="admin-user" class="caption-1">اسم المستخدم</label><input id="admin-user" type="text" class="input body-3" autocomplete="username" required /></div>
+        <div class="field"><label for="admin-pass" class="caption-1">كلمة المرور</label><input id="admin-pass" type="password" class="input body-3" autocomplete="current-password" required /></div>
         <div id="login-error" class="form-status body-5" role="alert"></div>
-
-        <button type="submit" class="btn btn-primary btn-cta-wide button-md">
-          <span>تسجيل الدخول</span>
-        </button>
+        <button type="submit" class="btn btn-primary btn-cta-wide button-md"><span>تسجيل الدخول</span></button>
       </form>
     </div>
   </section>
 
-  <main id="dashboard-view" class="section" style="padding-top: var(--spacing-500);" hidden>
+  <!-- Admin Dashboard View -->
+  <main id="dashboard-view" class="section" style="padding-top: var(--spacing-400);" hidden>
     <div class="container">
-      <div style="margin-bottom: var(--spacing-400);">
-        <h1 class="heading-3">متابعة الطلبات</h1>
-        <p class="body-3" style="color: var(--ink-secondary); margin-top: var(--spacing-50);">
-          تابع الطلبات المكتملة والعملاء الذين أدخلوا بياناتهم ولم يضغطوا على زر الطلب.
-        </p>
+      <div class="admin-nav" role="tablist">
+        <button type="button" class="admin-tab is-active" data-tab="tab-orders"><i class="ph ph-shopping-bag"></i> الطلبات</button>
+        <button type="button" class="admin-tab" data-tab="tab-landings"><i class="ph ph-browsers"></i> صفحات الهبوط والأسعار</button>
+        <button type="button" class="admin-tab" data-tab="tab-pixels"><i class="ph ph-code"></i> البيكسلز والأكواد</button>
+        <button type="button" class="admin-tab" data-tab="tab-legal"><i class="ph ph-scales"></i> الصفحات القانونية</button>
+        <button type="button" class="admin-tab" data-tab="tab-account"><i class="ph ph-user-gear"></i> الحساب والإعدادات</button>
       </div>
 
-      <!-- KPI Cards -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span class="caption-1" style="color: var(--ink-muted);">إجمالي السجلات</span>
-          <strong id="stat-total" class="heading-3 num-tabular">0</strong>
-        </div>
-        <div class="stat-card">
-          <span class="caption-1" style="color: var(--status-success);">طلبات مكتملة</span>
-          <strong id="stat-completed" class="heading-3 num-tabular" style="color: var(--status-success);">0</strong>
-        </div>
-        <div class="stat-card">
-          <span class="caption-1" style="color: var(--status-warning);">غير مكتملة (متروكة)</span>
-          <strong id="stat-incomplete" class="heading-3 num-tabular" style="color: var(--status-warning);">0</strong>
-        </div>
-        <div class="stat-card">
-          <span class="caption-1" style="color: var(--brand-primary);">مبيعات المكتملة</span>
-          <strong id="stat-revenue" class="heading-3 num-tabular" style="color: var(--brand-primary);">0.00 د.ك</strong>
-        </div>
-      </div>
+      <div id="admin-toast" class="toast-msg body-5"></div>
 
-      <!-- Filters & Search -->
-      <div class="toolbar">
-        <div class="filter-tabs" role="tablist" aria-label="تصفية الطلبات">
-          <button type="button" class="tab-btn button-sm is-active" data-filter="all">الكل</button>
-          <button type="button" class="tab-btn button-sm" data-filter="completed">مكتمل</button>
-          <button type="button" class="tab-btn button-sm" data-filter="incomplete">غير مكتمل</button>
+      <!-- TAB 1: ORDERS -->
+      <section id="tab-orders" class="tab-panel">
+        <div class="courier-bar">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <strong class="body-4"><i class="ph ph-whatsapp-logo" style="color:var(--status-success);"></i> رقم واتساب المندوب:</strong>
+            <input id="quick-courier-phone" type="tel" dir="ltr" class="input body-5 num-tabular" style="width:190px; min-height:38px;" placeholder="965XXXXXXXX" />
+            <button type="button" id="save-courier-btn" class="btn btn-primary button-sm">حفظ رقم المندوب</button>
+          </div>
+          <span class="caption-2" style="color:var(--ink-muted);">اضغط «إرسال للمندوب» بجانب أي طلب لإرسال تفاصيله مباشرة للواتساب</span>
         </div>
 
-        <div class="toolbar-actions">
-          <select id="landing-filter" class="input body-5" style="width: 170px; min-height: 40px;">
-            <option value="all">كل اللاندنجات</option>
-            <option value="lp-pain">لاندنج آلام الرقبة</option>
-            <option value="lp-sleep">لاندنج النوم العميق</option>
-            <option value="lp-gift">لاندنج العائلة والهدية</option>
-            <option value="v2">النسخة V2</option>
-            <option value="default">الرئيسية</option>
-          </select>
-          <input id="search-input" type="search" class="input body-5" style="width: 220px; min-height: 40px;" placeholder="ابحث بالاسم أو الهاتف أو الرقم..." />
-          <button type="button" id="refresh-btn" class="btn btn-secondary button-sm">
-            <i class="ph ph-arrows-clockwise" aria-hidden="true"></i>
-            <span>تحديث</span>
-          </button>
-          <button type="button" id="export-btn" class="btn btn-primary button-sm">
-            <i class="ph ph-download-simple" aria-hidden="true"></i>
-            <span>تصدير CSV</span>
-          </button>
+        <div class="stats-grid">
+          <div class="stat-card"><span class="caption-1" style="color:var(--ink-muted);">إجمالي السجلات</span><strong id="stat-total" class="heading-3 num-tabular">0</strong></div>
+          <div class="stat-card"><span class="caption-1" style="color:var(--status-success);">طلبات مكتملة</span><strong id="stat-completed" class="heading-3 num-tabular" style="color:var(--status-success);">0</strong></div>
+          <div class="stat-card"><span class="caption-1" style="color:var(--status-warning);">غير مكتملة</span><strong id="stat-incomplete" class="heading-3 num-tabular" style="color:var(--status-warning);">0</strong></div>
+          <div class="stat-card"><span class="caption-1" style="color:var(--brand-primary);">مبيعات المكتملة</span><strong id="stat-revenue" class="heading-3 num-tabular" style="color:var(--brand-primary);">0.00 د.ك</strong></div>
         </div>
-      </div>
 
-      <!-- Orders Table -->
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr class="caption-3">
-              <th>المرجع</th>
-              <th>اللاندنج</th>
-              <th>حالة الإكمال</th>
-              <th>العميل</th>
-              <th>الهاتف</th>
-              <th>المحافظة والعنوان</th>
-              <th>الكمية والإجمالي</th>
-              <th>حالة التنفيذ</th>
-              <th>آخر تحديث</th>
-              <th>إجراءات</th>
-            </tr>
-          </thead>
-          <tbody id="orders-tbody" class="body-5"></tbody>
-        </table>
-        <div id="empty-state" class="empty-state body-3" hidden>
-          لا توجد طلبات أو بيانات مسجلة مطابقة حالياً.
+        <div class="toolbar">
+          <div class="filter-tabs">
+            <button type="button" class="tab-btn button-sm is-active" data-filter="all">الكل</button>
+            <button type="button" class="tab-btn button-sm" data-filter="completed">مكتمل</button>
+            <button type="button" class="tab-btn button-sm" data-filter="incomplete">غير مكتمل</button>
+          </div>
+          <div class="toolbar-actions">
+            <select id="landing-filter" class="input body-5" style="width:170px; min-height:38px;"><option value="all">كل اللاندنجات</option></select>
+            <input id="search-input" type="search" class="input body-5" style="width:210px; min-height:38px;" placeholder="بحث بالاسم أو الهاتف..." />
+            <button type="button" id="refresh-btn" class="btn btn-secondary button-sm"><i class="ph ph-arrows-clockwise"></i> تحديث</button>
+            <button type="button" id="export-btn" class="btn btn-primary button-sm"><i class="ph ph-download-simple"></i> CSV</button>
+          </div>
         </div>
-      </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr class="caption-3">
+                <th>المرجع</th><th>اللاندنج</th><th>الحالة</th><th>العميل</th><th>الهاتف</th>
+                <th>العنوان</th><th>الطلب</th><th>التنفيذ</th><th>وقت الطلب</th><th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody" class="body-5"></tbody>
+          </table>
+          <div id="empty-state" class="empty-state body-3" style="padding:36px; text-align:center; color:var(--ink-muted);" hidden>لا توجد طلبات مطابقة حالياً.</div>
+        </div>
+      </section>
+
+      <!-- TAB 2: LANDINGS & PRICING -->
+      <section id="tab-landings" class="tab-panel" hidden>
+        <div class="panel-card">
+          <h2 class="heading-5" style="margin-bottom: 12px;">إدارة صفحات الهبوط والأسعار</h2>
+          <p class="body-5" style="color: var(--ink-muted); margin-bottom: 16px;">يمكنك تعديل أسعار أي صفحة أو نسخها باسم ورابط جديد (`/p/slug`) لاختبار أسعار وعروض مختلفة.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr class="caption-3"><th>الاسم</th><th>الرابط</th><th>القالب</th><th>سعر الواحدة</th><th>الحالة</th><th>إجراءات</th></tr>
+              </thead>
+              <tbody id="landings-tbody" class="body-5"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <form id="landing-editor-form" class="panel-card" hidden>
+          <h3 id="landing-editor-title" class="heading-6" style="margin-bottom: 16px;">تعديل / نسخ الصفحة</h3>
+          <input type="hidden" id="le-mode" value="edit" />
+          <div class="editor-grid" style="margin-bottom: 16px;">
+            <div class="field"><label class="caption-1">اسم الصفحة (للمتابعة)</label><input id="le-title" type="text" class="input" required /></div>
+            <div class="field"><label class="caption-1">الرابط المختصر بالإنجليزية (Slug)</label><input id="le-slug" type="text" dir="ltr" class="input" placeholder="gift-12" required /></div>
+            <div class="field"><label class="caption-1">القالب</label>
+              <select id="le-template" class="input">
+                <option value="lp-gift.html">تصميم الهدية والعائلة (lp-gift)</option>
+                <option value="lp-pain.html">تصميم آلام الرقبة (lp-pain)</option>
+                <option value="lp-sleep.html">تصميم النوم العميق (lp-sleep)</option>
+              </select>
+            </div>
+            <div class="field"><label class="caption-1">حالة النشر</label>
+              <select id="le-published" class="input"><option value="true">منشورة</option><option value="false">مسودة (مخفية)</option></select>
+            </div>
+          </div>
+
+          <h4 class="title-3" style="margin-bottom: 10px;">أسعار الباقات (د.ك):</h4>
+          <div id="le-bundles-wrap"></div>
+
+          <div style="display:flex; gap:10px; margin-top:16px;">
+            <button type="submit" class="btn btn-primary button-md">حفظ ونشر الصفحة</button>
+            <button type="button" id="le-cancel" class="btn btn-secondary button-md">إلغاء</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB 3: PIXELS & SCRIPTS -->
+      <section id="tab-pixels" class="tab-panel" hidden>
+        <form id="pixels-form" class="panel-card">
+          <h2 class="heading-5" style="margin-bottom: 16px;">البيكسلز وأكواد التتبع (تُحقن تلقائياً في كل الصفحات)</h2>
+          <div class="editor-grid" style="margin-bottom: 20px;">
+            <div class="field"><label class="caption-1">TikTok Pixel ID</label><input id="px-tiktok" type="text" dir="ltr" class="input" placeholder="CXXXXXXXXXXXX" /></div>
+            <div class="field"><label class="caption-1">Microsoft Clarity ID</label><input id="px-clarity" type="text" dir="ltr" class="input" placeholder="abcdefghij" /></div>
+            <div class="field"><label class="caption-1">Google Analytics 4 ID</label><input id="px-ga4" type="text" dir="ltr" class="input" placeholder="G-XXXXXXXXXX" /></div>
+          </div>
+
+          <div class="field" style="margin-bottom: 14px;"><label class="caption-1">كود الهيدر (&lt;head&gt;)</label><textarea id="sc-head" rows="3" dir="ltr" class="input" style="height:auto; padding:10px;" placeholder="<!-- Meta / TikTok / GTM Head Script -->"></textarea></div>
+          <div class="field" style="margin-bottom: 14px;"><label class="caption-1">كود بداية البودي (&lt;body&gt;)</label><textarea id="sc-body" rows="3" dir="ltr" class="input" style="height:auto; padding:10px;" placeholder="<!-- GTM noscript -->"></textarea></div>
+          <div class="field" style="margin-bottom: 18px;"><label class="caption-1">كود الفوتر (&lt;/body&gt;)</label><textarea id="sc-footer" rows="3" dir="ltr" class="input" style="height:auto; padding:10px;" placeholder="<!-- Custom Chat / Footer Script -->"></textarea></div>
+
+          <button type="submit" class="btn btn-primary button-md">حفظ البيكسلز والأكواد</button>
+        </form>
+      </section>
+
+      <!-- TAB 4: LEGAL PAGES -->
+      <section id="tab-legal" class="tab-panel" hidden>
+        <form id="legal-form" class="panel-card">
+          <h2 class="heading-5" style="margin-bottom: 16px;">الصفحات القانونية (تظهر روابطها في فوتر كل اللاندات)</h2>
+          <div class="editor-grid">
+            <div class="field"><label class="caption-1">عنوان سياسة الخصوصية (<a href="/legal/privacy" target="_blank" style="color:var(--brand-primary);">معاينة</a>)</label><input id="lg-privacy-title" type="text" class="input" /><textarea id="lg-privacy-body" rows="5" class="input" style="height:auto; padding:10px; margin-top:6px;"></textarea></div>
+            <div class="field"><label class="caption-1">عنوان شروط الاستخدام (<a href="/legal/terms" target="_blank" style="color:var(--brand-primary);">معاينة</a>)</label><input id="lg-terms-title" type="text" class="input" /><textarea id="lg-terms-body" rows="5" class="input" style="height:auto; padding:10px; margin-top:6px;"></textarea></div>
+            <div class="field"><label class="caption-1">عنوان سياسة الاسترجاع (<a href="/legal/refund" target="_blank" style="color:var(--brand-primary);">معاينة</a>)</label><input id="lg-refund-title" type="text" class="input" /><textarea id="lg-refund-body" rows="5" class="input" style="height:auto; padding:10px; margin-top:6px;"></textarea></div>
+            <div class="field"><label class="caption-1">عنوان اتصل بنا (<a href="/legal/contact" target="_blank" style="color:var(--brand-primary);">معاينة</a>)</label><input id="lg-contact-title" type="text" class="input" /><textarea id="lg-contact-body" rows="5" class="input" style="height:auto; padding:10px; margin-top:6px;"></textarea></div>
+          </div>
+          <button type="submit" class="btn btn-primary button-md" style="margin-top: 16px;">حفظ الصفحات القانونية</button>
+        </form>
+      </section>
+
+      <!-- TAB 5: ACCOUNT & SETTINGS -->
+      <section id="tab-account" class="tab-panel" hidden>
+        <form id="account-form" class="panel-card" style="max-width: 680px;">
+          <h2 class="heading-5" style="margin-bottom: 16px;">بيانات الدخول وإعدادات التنبيه</h2>
+          <div class="editor-grid">
+            <div class="field"><label class="caption-1">اسم المستخدم الحالي / الجديد</label><input id="acc-user" type="text" class="input" required /></div>
+            <div class="field"><label class="caption-1">كلمة المرور الجديدة (اتركها كما هي أو غيّرها)</label><input id="acc-pass" type="password" class="input" placeholder="••••••••" /></div>
+            <div class="field"><label class="caption-1">رقم واتساب المندوب</label><input id="acc-courier" type="tel" dir="ltr" class="input" placeholder="965XXXXXXXX" /></div>
+            <div class="field"><label class="caption-1">تأخير إشعار الطلب غير المكتمل (ثانية)</label><input id="acc-delay" type="number" class="input" value="120" /></div>
+            <div class="field"><label class="caption-1">Telegram Bot Token</label><input id="acc-tg-token" type="text" dir="ltr" class="input" /></div>
+            <div class="field"><label class="caption-1">Telegram Chat ID</label><input id="acc-tg-chat" type="text" dir="ltr" class="input" /></div>
+          </div>
+          <button type="submit" class="btn btn-primary button-md" style="margin-top: 16px;">حفظ بيانات الحساب والإعدادات</button>
+        </form>
+      </section>
     </div>
   </main>
 
